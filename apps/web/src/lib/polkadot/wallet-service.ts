@@ -84,8 +84,9 @@ export class PolkadotWalletService {
         }
 
         try {
-            const { data: balance } = await this.api.query.system.account(address);
-            return balance.free.toString();
+            const account = await this.api.query.system.account(address);
+            // @ts-expect-error - Polkadot API types are complex
+            return account.data.free.toString();
         } catch (error) {
             console.error('Failed to get balance:', error);
             throw error;

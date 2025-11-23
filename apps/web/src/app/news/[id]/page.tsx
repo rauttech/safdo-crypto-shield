@@ -74,7 +74,7 @@ export default function NewsDetailPage({ params }: { params: { id: string } }) {
                                 Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore veritatis et quasi architecto beatae vitae dicta sunt explicabo.
                             </p>
                             <blockquote>
-                                "This technology is not just an evolution, it's a revolution in how we perceive digital ownership and intelligence."
+                                &ldquo;This technology is not just an evolution, it&rsquo;s a revolution in how we perceive digital ownership and intelligence.&rdquo;
                             </blockquote>
                             <p>
                                 Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur magni dolores eos qui ratione voluptatem sequi nesciunt.

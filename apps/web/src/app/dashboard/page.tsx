@@ -26,7 +26,7 @@ export default function Dashboard() {
 
     // Real-time Data State
     const [balance, setBalance] = useState('0.0000');
-    const [chainName, setChainName] = useState('Polkadot');
+    const [, setChainName] = useState('Polkadot');
 
     const [isConnectModalOpen, setIsConnectModalOpen] = useState(false);
 

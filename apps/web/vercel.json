@@ -1,0 +1,5 @@
+{
+    "buildCommand": "cd ../.. && npm run build --filter=@safdo/web",
+    "installCommand": "cd ../.. && npm install",
+    "framework": "nextjs"
+}
