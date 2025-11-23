@@ -1,0 +1,98 @@
+/**
+ * Safdo Crypto Shield - Prisma Database Schema
+ * 
+ * Copyright © 2025 Deepak Raghunath Raut. All Rights Reserved.
+ * SPDX-License-Identifier: MIT
+ */
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id            String   @id @default(cuid())
+  walletAddress String   @unique
+  email         String?  @unique
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+  
+  scans         SecurityScan[]
+  audits        Audit[]
+  sessions      Session[]
+  
+  @@map("users")
+}
+
+model Session {
+  id        String   @id @default(cuid())
+  userId    String
+  token     String   @unique
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+  
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  @@map("sessions")
+}
+
+model SecurityScan {
+  id              String     @id @default(cuid())
+  contractAddress String
+  chain           String
+  status          ScanStatus @default(PENDING)
+  riskScore       Int?
+  findings        Json?
+  createdAt       DateTime   @default(now())
+  completedAt     DateTime?
+  
+  userId String
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  @@map("security_scans")
+}
+
+model Audit {
+  id            String   @id @default(cuid())
+  title         String
+  description   String
+  severity      Severity
+  ipfsCid       String?
+  onChainTxHash String?
+  createdAt     DateTime @default(now())
+  
+  userId String
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  @@map("audits")
+}
+
+model AddressReputation {
+  id          String   @id @default(cuid())
+  address     String   @unique
+  score       Int      @default(50)
+  reportCount Int      @default(0)
+  isVerified  Boolean  @default(false)
+  updatedAt   DateTime @updatedAt
+  
+  @@map("address_reputations")
+}
+
+enum ScanStatus {
+  PENDING
+  IN_PROGRESS
+  COMPLETED
+  FAILED
+}
+
+enum Severity {
+  CRITICAL
+  HIGH
+  MEDIUM
+  LOW
+  INFO
+}
